@@ -1,0 +1,258 @@
+:root {
+    --blanc: #ffffff;
+    --noir: #111111;
+    --griz: #6f7280;
+    --base-1-couleur: #273c88;
+    --base-2-couleur: #c8187d;
+    --vert: #4eb365;
+    --bleu: #005eff;
+    --rouge: #dc3545;
+    --jaune: #f8c61e;
+    --fond: #f6f7fb;
+    --ligne: #e6e8f0;
+    --ombre: 0 18px 55px rgba(17, 17, 17, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--noir);
+    background:
+        radial-gradient(circle at top left, rgba(200, 24, 125, 0.12), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--fond) 58%, #ffffff 100%);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 18px 0;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+}
+
+.brand,
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    gap: 10px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--blanc);
+    background: linear-gradient(135deg, var(--base-1-couleur), var(--base-2-couleur));
+    font-size: 0.9rem;
+}
+
+.main-nav {
+    gap: 18px;
+    color: var(--griz);
+    font-weight: 700;
+}
+
+.main-nav a:hover {
+    color: var(--base-2-couleur);
+}
+
+main {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    align-items: center;
+    gap: 42px;
+    min-height: calc(100vh - 154px);
+    padding: 64px 0;
+}
+
+.hero-content,
+.section-heading,
+.empty-state {
+    max-width: 720px;
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    color: var(--base-2-couleur);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+    overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.05;
+}
+
+h1 {
+    max-width: 760px;
+    font-size: clamp(2.7rem, 6vw, 5.9rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.8rem);
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+.hero-text {
+    max-width: 620px;
+    margin: 22px 0 0;
+    color: var(--griz);
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.button.primary {
+    color: var(--blanc);
+    background: var(--base-1-couleur);
+}
+
+.button.secondary {
+    color: var(--base-1-couleur);
+    border-color: var(--ligne);
+    background: var(--blanc);
+}
+
+.hero-panel,
+.card {
+    border: 1px solid var(--ligne);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--ombre);
+}
+
+.hero-panel {
+    padding: 28px;
+}
+
+.hero-panel div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-panel p,
+.card p,
+.empty-state p,
+.site-footer p {
+    color: var(--griz);
+    line-height: 1.7;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--vert);
+    box-shadow: 0 0 0 6px rgba(78, 179, 101, 0.14);
+}
+
+.section {
+    padding: 52px 0 80px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.card {
+    padding: 22px;
+}
+
+.card p {
+    margin-bottom: 0;
+}
+
+.empty-state {
+    min-height: calc(100vh - 154px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.empty-state h1 {
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+}
+
+.empty-state .button {
+    margin-top: 14px;
+}
+
+.site-footer {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 26px 0 34px;
+    border-top: 1px solid var(--ligne);
+}
+
+.site-footer p {
+    margin: 0;
+}

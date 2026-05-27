@@ -1,0 +1,33 @@
+@media screen and (max-width: 820px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 46px 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    main,
+    .site-header,
+    .site-footer {
+        width: min(100% - 24px, 1120px);
+    }
+
+    .hero-actions,
+    .button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 2.55rem;
+    }
+}
